@@ -4,9 +4,10 @@
  * camelCase here; adapters map between them).
  */
 
-export type ProgrammeStatus = 'operating' | 'planned' | 'proposed_pilot';
+export type ProgrammeStatus = 'active' | 'designed' | 'emerging' | 'planned';
 export type ContentStatus = 'draft' | 'in_review' | 'published' | 'archived';
-export type EvidenceStatus = 'confirmed' | 'operating' | 'planned' | 'proposed_pilot' | 'prospective';
+/** Labels follow the Foundation's Institutional Profile 2026. */
+export type EvidenceStatus = ProgrammeStatus | 'confirmed' | 'prospective';
 
 export type RelationshipType =
   | 'in_kind_donor'

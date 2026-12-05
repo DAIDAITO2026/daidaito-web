@@ -1,0 +1,72 @@
+---
+/**
+ * Public enquiry form generated from the shared schema.
+ * Phase 1: Netlify Forms (honeypot + required consent). Phase 2: posts to the Supabase-backed function.
+ * Never add fields that collect information about a child.
+ */
+import { formDefinitions, consentText } from '@/lib/services/forms/schema';
+import { formAction, usesNetlifyForms } from '@/lib/services/forms';
+import type { EnquiryType } from '@/lib/types/domain';
+
+interface Props {
+  type: Exclude<EnquiryType, 'technical_assistance' | 'in_kind'>;
+  id?: string;
+  intro?: string;
+}
+
+const { type, id = type, intro } = Astro.props;
+const def = formDefinitions[type];
+const fieldClass =
+  'mt-1.5 block w-full rounded-md border border-line bg-white px-3 py-2.5 text-base text-ink shadow-sm focus:border-forest-700 focus:outline-none focus:ring-2 focus:ring-forest-700/30';
+---
+
+<form
+  id={id}
+  name={def.netlifyName}
+  method="POST"
+  action={formAction('/thank-you')}
+  data-netlify={usesNetlifyForms ? 'true' : undefined}
+  netlify-honeypot="company_website"
+  class="scroll-mt-24 rounded-lg border border-line bg-white p-6 md:p-8"
+  aria-labelledby={`${id}-title`}
+>
+  <h2 id={`${id}-title`} class="text-2xl text-forest-950">{def.title}</h2>
+  {intro && <p class="mt-2 text-[0.9375rem] text-muted">{intro}</p>}
+  <input type="hidden" name="form-name" value={def.netlifyName} />
+  <input type="hidden" name="enquiryType" value={type} />
+  <input type="hidden" name="sourcePage" value={Astro.url.pathname} />
+  <p class="hidden" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    {def.fields.map((f) => {
+      const fid = `${id}-${f.name}`;
+      const wide = f.type === 'textarea' || f.type === 'select' || f.name === 'organisation';
+      return (
+        <div class:list={[{ 'sm:col-span-2': wide }]}>
+          <label for={fid} class="text-sm font-semibold text-forest-950">
+            {f.label}{f.required && <span class="text-gold-800" aria-hidden="true"> *</span>}
+          </label>
+          {f.hint && <p id={`${fid}-hint`} class="mt-0.5 text-xs text-muted">{f.hint}</p>}
+          {f.type === 'textarea' ? (
+            <textarea id={fid} name={f.name} rows="5" required={f.required} maxlength={f.maxLength} aria-describedby={f.hint ? `${fid}-hint` : undefined} class={fieldClass}></textarea>
+          ) : f.type === 'select' ? (
+            <select id={fid} name={f.name} required={f.required} class={fieldClass}>
+              <option value="">Choose one</option>
+              {f.options?.map((o) => <option value={o}>{o}</option>)}
+            </select>
+          ) : (
+            <input id={fid} name={f.name} type={f.type} required={f.required} maxlength={f.maxLength} autocomplete={f.autocomplete} aria-describedby={f.hint ? `${fid}-hint` : undefined} class={fieldClass} />
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  <label class="mt-6 flex items-start gap-3 text-sm text-muted">
+    <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-5 shrink-0 accent-forest-800" />
+    <span>{consentText} <a href="/privacy" class="underline">Read the privacy notice</a>.</span>
+  </label>
+
+  <button type="submit" class="btn btn-forest mt-6 w-full sm:w-auto">Send enquiry</button>
+  <p class="mt-3 text-xs text-muted">Enquiries go to {`info@daidaitodev.org`}. Fields marked * are required.</p>
+</form>

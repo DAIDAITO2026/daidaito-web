@@ -1,0 +1,27 @@
+---
+import Photo from '@/components/ui/Photo.astro';
+import type photos from '@/data/photos.json';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  photo?: keyof typeof photos;
+}
+const { eyebrow, title, intro, photo } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-forest-950 text-white">
+  {photo && (
+    <div class="absolute inset-0 -z-10">
+      <Photo slug={photo} eager sizes="100vw" class="h-full w-full object-cover opacity-35" alt="" />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/85 to-forest-950/40"></div>
+    </div>
+  )}
+  <div class="container-page py-16 md:py-24">
+    <p class="eyebrow text-gold-400">{eyebrow}</p>
+    <h1 class="mt-4 max-w-3xl text-4xl md:text-5xl">{title}</h1>
+    {intro && <p class="mt-5 max-w-2xl text-lg text-white/85">{intro}</p>}
+    <slot />
+  </div>
+</section>

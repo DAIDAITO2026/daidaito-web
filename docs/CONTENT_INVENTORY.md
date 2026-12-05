@@ -2,7 +2,9 @@
 
 Prepared 5 December 2026. Sources reviewed are the files in the DAIDAITO FOUNDATION project.
 
-Status labels used across the website and these documents:
+Status labels (updated 5 Dec 2026 to match the Institutional Profile 2026): Active, Designed, Emerging, Planned for programmes; Confirmed and Prospective for relationships.
+
+Original labels used in the first audit:
 
 | Label | Meaning |
 | --- | --- |
@@ -25,6 +27,7 @@ Status labels used across the website and these documents:
 | 7 | Daidaito_Concept_Note (1).docx | Earlier concept note | Background only |
 | 8 | Daidaito_Letter_KEDCO.pdf | Outbound letter | Not published |
 | 9 | CERTIFICATE / MERMAT Daidaito Development Academy Ltd | Records of a separate company | Not published. See flag F9 |
+| 11 | DAIDAITO_Institutional_Profile_2026_Print.pdf (5 Dec 2026) | Newest institutional profile, with annex of legal documents | Primary source from 5 Dec. The PDF itself is not published: its annex reproduces the CAC status report with trustees' personal data |
 | 10 | 26 unique photographs (Canon, 4 Dec 2026), 6 mobile photos, logo, Solardero poster | Visual assets | Used after consent check (flag F1) |
 
 Five uploaded photographs were exact duplicates and were set aside.
@@ -113,3 +116,18 @@ Every organisation named in the November 2026 profile is included, each with its
 | F14 | "Two communities": Tudun Murtala (Nassarawa LGA) and Rimin Kebe (Ungogo LGA). Nature of presence in Rimin Kebe is not described | Profile | Named as communities served, no site claim |
 | F15 | Tax clearance certificate expires 31 December 2026 | TCC | Not shown publicly; renew before launch |
 | F16 | Profile states the Academy "aims to" and lists the Community Computer School as planned expansion | Profile | Shown as Planned |
+
+## 8. Update, 5 December 2026 (Institutional Profile 2026)
+
+| Flag | Status |
+| --- | --- |
+| F4 classroom count | Resolved: seven classrooms, one office, one toilet block |
+| F7 Solardero | Largely resolved: listed in the profile as in-kind support, 2026. Exact date still unknown |
+| F10 KPVIB date | Explained: the school was registered in February 2026, before the Foundation's incorporation. Proprietor on the certificate still to confirm (F9) |
+| F11 team titles | Titles now set in the profile, subject to Board ratification. Shown on the About page with that note |
+| F12 vision and mission | Wording now in the profile. Still hidden on the site until management confirms Board adoption |
+| F14 Rimin Kebe | Clarified: second focus community where services are planned |
+| New F17 | Legal adviser's name order: "Usman Muhammad Atiku" (Nov profile) vs "Muhammad Usman Atiku" (Dec profile). Site uses the December form |
+| New F18 | Academy holds three state registrations, including the Qur'anic and Islamiyya Schools Management Board. The site lists the other two, in line with the direction on Islamiyya, and does not state a total |
+| New F19 | Learner places by stream (97 morning, 53 weekend) are shown on the Academy page as places, with the reconciliation note. The 300 total is not shown because it includes the Islamiyya stream |
+| New F20 | The profile cites external statistics (UNESCO, UNICEF, NBS, EFInA, World Bank) through news reports. Not used on the site until checked against the primary sources |

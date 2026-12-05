@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Photo from '@/components/ui/Photo.astro';
+import type photos from '@/data/photos.json';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.publishedAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title={post.data.title} description={post.data.excerpt}>
+  <article class="container-page max-w-3xl py-16 md:py-20">
+    <a href="/news" class="link-arrow text-sm">All news</a>
+    <time datetime={post.data.publishedAt.toISOString()} class="mt-8 block text-xs font-semibold uppercase tracking-[0.1em] text-gold-800">{date}</time>
+    <h1 class="mt-2 text-4xl text-forest-950">{post.data.title}</h1>
+    <p class="mt-4 text-lg text-muted">{post.data.excerpt}</p>
+    {post.data.cover && <div class="mt-8 overflow-hidden rounded-lg"><Photo slug={post.data.cover as keyof typeof photos} eager sizes="(min-width: 768px) 768px, 100vw" class="aspect-[3/2] w-full object-cover" /></div>}
+    <div class="prose-daidaito mt-8 space-y-4 text-[1.0625rem] leading-relaxed"><Content /></div>
+  </article>
+</BaseLayout>

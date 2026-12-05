@@ -10,9 +10,11 @@ This is the public surface of the DAIDAITO digital platform. Phase 2 connects it
 | --- | --- |
 | Document audit and content inventory | Done (`docs/CONTENT_INVENTORY.md`) |
 | Architecture and Supabase integration plan | Done |
-| Homepage | Built, awaiting management review |
-| Remaining pages | Placeholders only |
-| Testing, Netlify preview, production | Not started |
+| Homepage and all pages | Built |
+| Local testing | Done (`docs/TESTING_REPORT.md`) |
+| Domain and DNS documents | Done (`docs/DOMAIN_CONNECTION.md`, `docs/ZOHO_DNS_CHECKLIST.md`) |
+| Netlify preview | Waiting for GitHub and Netlify access |
+| Production | Waiting for approval (`docs/LAUNCH_CHECKLIST.md`) |
 
 ## Requirements
 
@@ -57,6 +59,9 @@ docs/                 audit, architecture, integration plan, draft schema
 - Contact details, address, motto: `src/lib/config/site.ts`
 - Programmes and priorities: `src/data/programmes.ts`
 - Partners and relationships: `src/data/relationships.ts`. Keep the relationship label tied to evidence.
+- About page (history, team, values, vision and mission switch): `src/data/organisation.ts`
+- Publications: `src/data/publications.ts`. Add a `filePath` only for an approved public PDF placed in `public/docs/`.
+- News: add a Markdown file to `src/content/news/` (title, excerpt, publishedAt, optional cover photo slug). Until the Phase 2 portal exists this can be done in GitHub's web editor; Netlify rebuilds automatically.
 - Photos: add the original to the photo script input, rerun it, and record consent before use.
 
 ## Content rules

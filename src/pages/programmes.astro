@@ -1,0 +1,184 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import Photo from '@/components/ui/Photo.astro';
+import type { ProgrammeStatus } from '@/lib/types/domain';
+import type photos from '@/data/photos.json';
+
+interface Area {
+  id: string;
+  title: string;
+  status: ProgrammeStatus;
+  summary: string;
+  today: string[];
+  next: string[];
+  photo?: keyof typeof photos;
+  link?: { href: string; label: string };
+}
+
+const areas: Area[] = [
+  {
+    id: 'education',
+    title: 'Education and human development',
+    status: 'active',
+    summary: 'Education is the core of our work. We focus on children outside the formal system or at high risk of leaving it, and we start where they are: a nine-year-old who has never attended school needs a different entry point from a six-year-old starting Primary 1.',
+    today: ['Free tuition at the DAIDAITO Development Academy', 'Uniforms and learning materials provided for the first cohort by the Trustees', 'Mainstream lower-primary classes on weekday mornings'],
+    next: ['Skills and vocational pathways for older learners', 'Transition support into formal primary and junior secondary school'],
+    photo: 'teacher-board',
+    link: { href: '/academy', label: 'About the Academy' },
+  },
+  {
+    id: 'foundational-literacy',
+    title: 'Foundational literacy and numeracy',
+    status: 'active',
+    summary: 'Many children arrive with no early reading or number skills, so they cannot join age-appropriate classes. Foundational literacy and numeracy runs through every class.',
+    today: ['Systematic phonics instruction using Jolly Phonics resources donated by Universal Learning Solutions Initiative', 'Short daily reading practice with books matched to each child’s level', 'Number work in every stream'],
+    next: ['Termly reading and numeracy assessments with a published baseline', 'Graded readers in Hausa and English'],
+    photo: 'phonics-books',
+  },
+  {
+    id: 'accelerated-learning',
+    title: 'Accelerated and flexible learning',
+    status: 'active',
+    summary: 'A single morning school day excludes children who work or care for siblings. Our weekend Accelerated Basic Education Programme condenses the basic curriculum into a shorter, more intensive cycle.',
+    today: ['Weekend classes for older out-of-school children', 'Teaching in Hausa first, with a gradual move to English', 'Placement by ability rather than age'],
+    next: ['A structured Bridge, Accelerate, Launch pathway with entry and exit assessments'],
+    photo: 'reading-group',
+    link: { href: '/academy#abep', label: 'How the weekend programme works' },
+  },
+  {
+    id: 'digital-inclusion',
+    title: 'Digital inclusion',
+    status: 'emerging',
+    summary: 'We want children to meet technology early, in a supervised setting. Two laptops donated by eHealth Africa form the start of a Community Computer School.',
+    today: ['Two donated laptops', 'Tablet-based learning explored with Giggle Academy (application submitted)'],
+    next: ['A computer room with reliable power', 'Offline learning content and an edtech partner'],
+    photo: 'tablet-learning',
+  },
+  {
+    id: 'womens-economic-empowerment',
+    title: "Women's economic empowerment",
+    status: 'designed',
+    summary: "Mothers who control little income have little room to protect a child's schooling. D-IFEG, our first vehicle for women's economic empowerment, builds on the trading, tailoring and food work women already do.",
+    today: ['D-IFEG model and concept note complete'],
+    next: ['Pilot with 100 mothers, subject to financing', 'Cooperative development and education savings through non-interest banking'],
+    link: { href: '/d-ifeg', label: 'Read about D-IFEG' },
+  },
+  {
+    id: 'child-protection',
+    title: 'Community development and child protection',
+    status: 'emerging',
+    summary: 'Many children we serve face risks outside school, including street hawking and household shocks. Bringing them into a safe, supervised learning space is a protective step in itself.',
+    today: ['Safeguarding commitments within the Academy', 'Parents involved in choosing streams and in school life'],
+    next: ['Board-adopted Child Protection and Safeguarding Policy', 'Community targeting to identify the most vulnerable households', 'A Parents’ Forum and a confidential feedback channel'],
+    link: { href: '/safeguarding', label: 'Our safeguarding commitments' },
+  },
+  {
+    id: 'health-wash',
+    title: 'Health awareness and social welfare',
+    status: 'emerging',
+    summary: 'Illness, poor sanitation and hunger keep children out of class. The renovated Academy includes a toilet block, and hygiene practice is part of daily routines.',
+    today: ['Toilet facilities at the Academy', 'Hygiene routines in school', 'Public health expertise within the team'],
+    next: ['Handwashing stations and safe drinking water', 'Health awareness sessions with parents', 'Referral links to primary health care'],
+    photo: 'class-corner',
+  },
+  {
+    id: 'environment',
+    title: 'Environmental sustainability',
+    status: 'planned',
+    summary: 'Climate advocacy and environmental sustainability are among our registered objectives. Heat, erratic rainfall and flooding affect household incomes and school attendance in Northern Nigeria.',
+    today: ['Solar-powered school bags with lamps provided by Solardero for pupils'],
+    next: ['Solar power for the Academy', 'Climate and environmental education in the curriculum', 'Climate-resilient enterprise options within D-IFEG'],
+    photo: 'solar-bag',
+  },
+  {
+    id: 'teacher-development',
+    title: 'Teacher and facilitator development',
+    status: 'planned',
+    summary: 'Teaching is provided by Academy teachers, supported by two Nigeria Jubilee Fellows. Structured development for this team is a priority.',
+    today: ['Academic coordination by the Head of Academics'],
+    next: ['Training in phonics, lesson planning and classroom management', 'Ongoing coaching and classroom observation'],
+    photo: 'teacher-female',
+  },
+];
+
+const legend: { s: ProgrammeStatus; t: string }[] = [
+  { s: 'active', t: 'Operating now, evidenced by Foundation records or third-party documents.' },
+  { s: 'emerging', t: 'Early activity or in-kind support in place; not yet funded at scale.' },
+  { s: 'designed', t: 'Model and concept note complete; pilot awaiting financing.' },
+  { s: 'planned', t: 'A stated priority with no operational activity yet.' },
+];
+---
+
+<BaseLayout title="Our programmes" description="DAIDAITO programmes in education, foundational literacy, accelerated learning, digital inclusion, women's economic empowerment, health and environment, each with its current status.">
+  <PageHeader
+    eyebrow="Our programmes"
+    title="What we run now, and what we are preparing"
+    intro="Education is operating today. Our household model is designed and ready for a pilot. Other areas will develop as evidence and financing allow."
+    photo="girls-reading"
+  />
+
+  <section class="border-b border-line bg-white py-8" aria-label="Status labels">
+    <dl class="container-page grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {legend.map((l) => (
+        <div>
+          <dt><StatusBadge status={l.s} /></dt>
+          <dd class="mt-2 text-sm text-muted">{l.t}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <nav aria-label="Programme areas" class="container-page pt-10">
+    <ul class="flex flex-wrap gap-2">
+      {areas.map((a) => <li><a href={`#${a.id}`} class="inline-block rounded-full border border-line bg-white px-3 py-1.5 text-sm text-forest-900 hover:border-forest-700">{a.title}</a></li>)}
+    </ul>
+  </nav>
+
+  <div class="container-page divide-y divide-line py-10">
+    {areas.map((a, i) => (
+      <section id={a.id} class="grid scroll-mt-24 gap-8 py-12 lg:grid-cols-12" aria-labelledby={`${a.id}-title`}>
+        <div class:list={['lg:col-span-7', { 'lg:order-2': i % 2 === 1 && a.photo }]}>
+          <div class="flex flex-wrap items-center gap-3">
+            <StatusBadge status={a.status} />
+          </div>
+          <h2 id={`${a.id}-title`} class="mt-3 text-3xl text-forest-950">{a.title}</h2>
+          <p class="mt-4 text-lg text-muted">{a.summary}</p>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">In place</h3>
+              <ul class="mt-3 space-y-2 text-[0.9375rem]">
+                {a.today.map((t) => <li class="flex gap-2"><span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-forest-700"></span>{t}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-gold-800">Next</h3>
+              <ul class="mt-3 space-y-2 text-[0.9375rem] text-muted">
+                {a.next.map((t) => <li class="flex gap-2"><span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-gold-500"></span>{t}</li>)}
+              </ul>
+            </div>
+          </div>
+          {a.link && <a href={a.link.href} class="link-arrow mt-6 inline-block">{a.link.label}</a>}
+        </div>
+        {a.photo && (
+          <div class:list={['lg:col-span-5', { 'lg:order-1': i % 2 === 1 }]}>
+            <div class="overflow-hidden rounded-lg">
+              <Photo slug={a.photo} sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+            </div>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <section class="bg-forest-900 py-16 text-white">
+    <div class="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl">Support a programme area</h2>
+        <p class="mt-3 text-white/80">Partnerships can start with one defined need, clear deliverables and proportionate reporting.</p>
+      </div>
+      <a href="/work-with-us" class="btn btn-gold whitespace-nowrap">Ways to work with us</a>
+    </div>
+  </section>
+</BaseLayout>

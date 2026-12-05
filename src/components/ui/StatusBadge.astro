@@ -6,19 +6,22 @@ interface Props {
   tone?: 'light' | 'dark';
 }
 
+/** Labels match the Institutional Profile 2026. */
 const labels: Record<EvidenceStatus, string> = {
-  confirmed: 'Confirmed',
-  operating: 'Operating',
+  active: 'Active',
+  designed: 'Designed',
+  emerging: 'Emerging',
   planned: 'Planned',
-  proposed_pilot: 'Proposed pilot',
+  confirmed: 'Confirmed',
   prospective: 'Prospective',
 };
 
 const lightStyles: Record<EvidenceStatus, string> = {
+  active: 'bg-forest-100 text-forest-900 ring-forest-700/25',
   confirmed: 'bg-forest-100 text-forest-900 ring-forest-700/25',
-  operating: 'bg-forest-100 text-forest-900 ring-forest-700/25',
+  designed: 'bg-gold-100 text-gold-800 ring-gold-500/40',
+  emerging: 'bg-sky-50 text-sky-900 ring-sky-700/25',
   planned: 'bg-white text-muted ring-line',
-  proposed_pilot: 'bg-gold-100 text-gold-800 ring-gold-500/40',
   prospective: 'bg-white text-muted ring-line',
 };
 

@@ -1,0 +1,198 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Photo from '@/components/ui/Photo.astro';
+import Notice from '@/components/ui/Notice.astro';
+
+const facility = [
+  { n: '7', l: 'classrooms' },
+  { n: '1', l: 'office' },
+  { n: '1', l: 'toilet block' },
+  { n: '2', l: 'Nigeria Jubilee Fellows supporting teaching' },
+];
+
+const streams = [
+  {
+    id: 'streams',
+    when: 'Weekday mornings',
+    title: 'Mainstream primary',
+    places: '97',
+    text: 'Free lower-primary classes following the national curriculum, for children entering or re-entering formal schooling.',
+  },
+  {
+    id: 'abep',
+    when: 'Weekends',
+    title: 'Accelerated Basic Education',
+    places: '53',
+    text: 'A condensed basic education cycle for older out-of-school children who cannot attend on weekdays.',
+  },
+];
+
+const pathway = [
+  { stage: 'Stage 1', title: 'Bridge', text: 'Entry assessment, school readiness, early literacy in Hausa, number sense, routines and confidence.' },
+  { stage: 'Stage 2', title: 'Accelerate', text: 'Condensed basic education in literacy, numeracy and life skills, with regular assessment and a gradual move to English.' },
+  { stage: 'Stage 3', title: 'Launch', text: 'Transfer into formal primary or junior secondary school, or referral to skills training for older learners.' },
+];
+
+const registrations = [
+  ['Kano State Private and Voluntary Institutions Board', 'Registered private/voluntary institution', 'KPVIB-3625, valid three years from 2 February 2026'],
+  ['Kano State Agency for Mass Education', 'Voluntary Adult Education Centre', 'AME/NGO/REG/NO 042/2026, renewable annually'],
+];
+
+const needs = [
+  { title: 'Reliable electricity', text: 'Solar power for classrooms and a future computer room.' },
+  { title: 'Furniture', text: 'More desks and seating as learner numbers grow.' },
+  { title: 'Water and handwashing', text: 'Safe drinking water and handwashing points.' },
+  { title: 'Learning materials', text: 'Readers, exercise books and teaching aids for every class.' },
+  { title: 'Teacher development', text: 'Structured training, coaching and support for teachers and fellows.' },
+  { title: 'Learning assessment', text: 'Simple tools to track reading and numeracy each term.' },
+];
+---
+
+<BaseLayout title="DAIDAITO Development Academy" description="DAIDAITO Development Academy is a free community school in Tudun Murtala, Kano, offering mainstream primary and weekend accelerated basic education for out-of-school children.">
+  <PageHeader
+    eyebrow="Our principal education platform"
+    title="DAIDAITO Development Academy"
+    intro="A free community school in Tudun Murtala, Kano, designed for children whom the conventional school day leaves out."
+    photo="academy-entrance"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="about-academy">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <SectionHeading eyebrow="The Academy" title="A school the community already knew" id="about-academy" />
+        <div class="mt-6 space-y-4 text-lg text-muted">
+          <p>The Academy operates from a community school building in Tudun Murtala, Nassarawa LGA, renovated in 2026 with in-kind support from Nutri K. It opened in September 2026 with a first cohort of 80 pupils, whose uniforms and learning materials were provided by the Foundation's Trustees.</p>
+          <p>Tuition is free. Classes run at more than one time of the week so that children who work, or who care for younger siblings, still have a route into learning.</p>
+        </div>
+      </div>
+      <dl class="grid grid-cols-2 gap-4 self-start lg:col-span-5">
+        {facility.map((f) => (
+          <div class="rounded-lg bg-forest-50 p-5">
+            <dt class="sr-only">{f.l}</dt>
+            <dd><span class="block font-serif text-4xl font-semibold text-forest-900">{f.n}</span><span class="text-sm text-muted">{f.l}</span></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-16 md:py-24" aria-labelledby="approach-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <SectionHeading eyebrow="Learning approach" title="Access, continuity and strong foundations" id="approach-title" />
+      </div>
+      <ul class="grid gap-6 sm:grid-cols-3 lg:col-span-8">
+        <li class="border-t-2 border-forest-800 pt-5"><h3 class="text-xl text-forest-950">Access</h3><p class="mt-2 text-[0.9375rem] text-muted">Free tuition removes school fees as a barrier. We assess each child on entry and place them by ability, not age.</p></li>
+        <li class="border-t-2 border-forest-800 pt-5"><h3 class="text-xl text-forest-950">Continuity</h3><p class="mt-2 text-[0.9375rem] text-muted">Weekday and weekend classes give families a schedule that fits around work and care.</p></li>
+        <li class="border-t-2 border-forest-800 pt-5"><h3 class="text-xl text-forest-950">Foundations</h3><p class="mt-2 text-[0.9375rem] text-muted">Phonics-based reading, number work, suitable materials and teacher support guide every class.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="streams-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="How the Academy works" title="Learning streams" id="streams-title" />
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        {streams.map((s) => (
+          <article id={s.id} class="scroll-mt-24 rounded-lg border border-line bg-white p-7">
+            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-forest-700">{s.when}</p>
+            <h3 class="mt-2 text-2xl text-forest-950">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.text}</p>
+            <p class="mt-5 border-t border-line pt-4 text-sm"><span class="font-serif text-2xl font-semibold text-forest-900">{s.places}</span> <span class="text-muted">learner places, Foundation records, November 2026</span></p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-muted">Learner places are not yet reconciled to unique learners, because some children may attend more than one stream. We will publish unique learner numbers once the enrolment register is reconciled.</p>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 py-16 text-white md:py-24" aria-labelledby="abep-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Weekend learning" title="A second chance that fits around a working child's week" id="abep-title" tone="dark">
+          <p class="mt-5 text-white/80">Many children in our communities are nine, ten or older and have never been to school, or left after a year or two. Placing them in Primary 1 with six-year-olds does not work. The weekend programme is taught in Hausa first so that children learn to read in the language they speak. It draws on the state's accelerated and non-formal learning frameworks.</p>
+        </SectionHeading>
+      </div>
+      <ol class="grid gap-4 lg:col-span-7">
+        {pathway.map((p) => (
+          <li class="rounded-lg border border-white/15 bg-white/5 p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-gold-400">{p.stage}</p>
+            <h3 class="mt-1 text-xl">{p.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-white/75">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="fln-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="overflow-hidden rounded-lg">
+        <Photo slug="yellow-reader" sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[3/2] w-full object-cover" />
+      </div>
+      <div>
+        <SectionHeading eyebrow="Foundational literacy and numeracy" title="Reading and number work in every class" id="fln-title">
+          <p class="mt-5 text-lg text-muted">With phonics resources donated by Universal Learning Solutions Initiative, teachers use systematic sound-based reading instruction, short daily practice and reading books matched to each child's level. Number practice runs through every stream.</p>
+        </SectionHeading>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-16 md:py-24" aria-labelledby="environment-title">
+    <div class="container-page grid gap-12 lg:grid-cols-3">
+      <div>
+        <h2 id="environment-title" class="text-2xl text-forest-950">Learning environment</h2>
+        <p class="mt-3 text-[0.9375rem] text-muted">Seven renovated classrooms, an office and a toilet block. Two donated laptops are the start of a computer corner, and pupils have received solar-powered school bags with lamps for study at home.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl text-forest-950">Educator support</h2>
+        <p class="mt-3 text-[0.9375rem] text-muted">Academy teachers are coordinated by the Head of Academics and supported by two Nigeria Jubilee Fellows placed with the Foundation for one year. Structured training and coaching are our next step.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl text-forest-950">Community engagement</h2>
+        <p class="mt-3 text-[0.9375rem] text-muted">Parents chose the streams their children attend, and local volunteers support teaching and school life. A Parents' Forum and a confidential feedback channel are being set up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="reg-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Registration" title="Registered with Kano State education regulators" id="reg-title" />
+      <div tabindex="0" role="region" aria-label="State registrations table" class="mt-8 overflow-x-auto rounded-lg border border-line bg-white">
+        <table class="w-full min-w-[36rem] text-left text-[0.9375rem]">
+          <thead class="bg-forest-50 text-forest-900">
+            <tr><th scope="col" class="px-5 py-3">Regulator</th><th scope="col" class="px-5 py-3">Category</th><th scope="col" class="px-5 py-3">Reference</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {registrations.map(([a, b, c]) => <tr><th scope="row" class="px-5 py-4 font-semibold text-forest-950">{a}</th><td class="px-5 py-4 text-muted">{b}</td><td class="px-5 py-4 text-muted">{c}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-muted">Registration with a public authority is regulatory oversight, not an endorsement or funding.</p>
+    </div>
+  </section>
+
+  <section class="bg-forest-50 py-16 md:py-24" aria-labelledby="needs-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Development needs" title="What would help the Academy most" id="needs-title" />
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {needs.map((n) => (
+          <li class="rounded-lg border border-forest-700/15 bg-white p-6">
+            <h3 class="text-xl text-forest-950">{n.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{n.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <Notice title="Parents and guardians">
+          For questions about places at the Academy, use the <a href="/contact#academy" class="underline">Academy information enquiry</a>. Please do not send a child's personal details through the website; our team will contact you.
+        </Notice>
+        <Notice title="Site visits">
+          We welcome visits from partners to the Academy in Tudun Murtala. <a href="/contact#partnership" class="underline">Arrange a visit</a>.
+        </Notice>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

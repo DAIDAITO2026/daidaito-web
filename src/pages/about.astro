@@ -1,0 +1,241 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { areasOfWork } from '@/data/programmes';
+import {
+  leadershipSummary,
+  managementTeam,
+  mission,
+  timeline,
+  trustees,
+  values,
+  vision,
+  visionMissionAdopted,
+} from '@/data/organisation';
+import { addressLines, site } from '@/lib/config/site';
+
+const legal = [
+  ['Legal name', site.legalName],
+  ['Legal form', 'Incorporated Trustees (not-for-profit, non-political)'],
+  ['Registering authority', 'Corporate Affairs Commission of Nigeria'],
+  ['CAC Incorporated Trustees No.', site.cacItNumber],
+  ['Date of registration', site.registeredOnLabel],
+  ['Registered address', addressLines.join(', ')],
+];
+
+const safeguards = [
+  { title: 'Non-distribution', text: "Income and property may be applied only to the Foundation's objects. No profit may be paid to members (Article 13)." },
+  { title: 'Asset lock', text: 'On dissolution, remaining assets pass to an institution with similar objects or to charity, never to members.' },
+  { title: 'Independent audit', text: 'Licensed auditors must audit the accounts every year, and audited statements are filed with the CAC (Article 11).' },
+  { title: 'Corporate account', text: "All funds are held in a corporate account in the Foundation's name, with full records of income and expenditure (Article 10)." },
+];
+
+const capacity = [
+  ['Legal and regulatory', 'CAC incorporation; constitution with non-distribution, asset-lock and audit clauses; tax clearance; SCUML registration; state education registrations', 'Annual returns and first audited accounts after the first financial year'],
+  ['Facility', 'Seven renovated classrooms, an office and a toilet block in Tudun Murtala; two laptops', 'Reliable power, furniture, water points, a computer room'],
+  ['People', 'Executive Director, teachers, two Nigeria Jubilee Fellows, a management team in public health, MEAL, law and communications, volunteers', 'Paid core staff, a finance officer, a safeguarding focal point'],
+  ['Programme systems', 'Operating learning streams; enrolment and attendance registers; D-IFEG model designed', 'Digital case management, standard operating procedures, learning assessment tools'],
+  ['Policies', 'Safeguarding commitments within programme design', 'Board-adopted safeguarding, data protection, financial, procurement, anti-fraud and whistle-blowing policies'],
+];
+---
+
+<BaseLayout title="About DAIDAITO" description="Legal identity, purpose, governance and capacity of DAIDAITO Development Foundation, a registered nonprofit in Kano State, Nigeria.">
+  <PageHeader
+    eyebrow="About DAIDAITO"
+    title="A community-rooted development institution in Kano State"
+    intro="Daidaito is the Hausa word for equity. We bring out-of-school children into learning and work to strengthen the households that keep them there."
+    photo="academy-building"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="background-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <SectionHeading eyebrow="Background" title="Why we started" id="background-title" />
+        <div class="mt-6 space-y-4 text-lg text-muted">
+          <p>
+            In 2025, mapping work across Kano State's industrial areas showed large numbers of school-age children hawking outside business premises during school hours. Many had never been enrolled. Others had left because their families needed the income.
+          </p>
+          <p>
+            Children leave school, or never start, mainly because their households cannot carry the cost, including the income a child would otherwise earn. Classrooms alone do not change that. We combine free, flexible schooling with practical measures that raise household income, delivered through institutions the community can see and hold to account.
+          </p>
+          <p>
+            Education is where we began and where our experience is deepest. Our other registered objectives define the areas we will grow into as our evidence and capacity mature.
+          </p>
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <div class="rounded-lg bg-forest-900 p-8 text-white">
+          <p class="eyebrow text-gold-400">Our purpose</p>
+          <p class="mt-4 font-serif text-2xl leading-snug">{site.purpose}</p>
+          <p class="mt-6 text-sm tracking-[0.18em] text-gold-400 uppercase">{site.motto.join(' · ')}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {visionMissionAdopted && (
+    <section class="border-y border-line bg-white py-16" aria-labelledby="vm-title">
+      <div class="container-page grid gap-10 md:grid-cols-2">
+        <h2 id="vm-title" class="sr-only">Vision and mission</h2>
+        <div><p class="eyebrow text-forest-700">Vision</p><p class="mt-3 font-serif text-2xl text-forest-950">{vision}</p></div>
+        <div><p class="eyebrow text-forest-700">Mission</p><p class="mt-3 font-serif text-2xl text-forest-950">{mission}</p></div>
+      </div>
+    </section>
+  )}
+
+  <section class="bg-forest-50 py-16 md:py-24" aria-labelledby="values-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Values" title="The standard our name sets" id="values-title" />
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        {values.map((v) => (
+          <li class="rounded-lg border border-forest-700/15 bg-white p-6">
+            <h3 class="text-xl text-forest-950">{v.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="legal-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading eyebrow="Legal identity" title="Registered and accountable" id="legal-title" />
+        <dl class="mt-8 divide-y divide-line border-y border-line">
+          {legal.map(([k, v]) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[14rem_1fr]">
+              <dt class="text-sm font-semibold text-forest-800">{k}</dt>
+              <dd class="text-[0.9375rem]">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-5 text-[0.9375rem] text-muted">
+          Our certificate of incorporation, constitution, tax clearance, SCUML registration and state education registrations are available to prospective partners on request as part of due diligence.
+          <a href="/contact#partnership" class="link-arrow">Request documents</a>
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Registered areas of work</h3>
+        <ul class="mt-4 space-y-3">
+          {areasOfWork.map((a) => (
+            <li class="rounded-lg border border-line bg-white px-5 py-4">
+              <p class="font-serif text-lg font-semibold text-forest-950">{a.title}</p>
+              <p class="text-[0.9375rem] text-muted">{a.note}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-10 text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Constitutional safeguards</h3>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {safeguards.map((s) => (
+            <li class="rounded-lg bg-forest-50 p-5">
+              <p class="font-semibold text-forest-950">{s.title}</p>
+              <p class="mt-1 text-sm text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-16 md:py-24" aria-labelledby="history-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Our history" title="From a field observation to a registered school" id="history-title">
+        <p class="mt-4 text-muted">The Foundation is young. Its milestones are recent and documented.</p>
+      </SectionHeading>
+      <ol class="mt-10 border-l-2 border-gold-500 pl-6 md:pl-8">
+        {timeline.map((t) => (
+          <li class="relative pb-8 last:pb-0">
+            <span aria-hidden="true" class="absolute -left-[2.0625rem] top-1.5 size-3 rounded-full bg-forest-800 ring-4 ring-white md:-left-[2.5625rem]"></span>
+            <p class="text-sm font-semibold uppercase tracking-[0.1em] text-gold-800">{t.when}</p>
+            <h3 class="mt-1 text-xl text-forest-950">{t.title}</h3>
+            <p class="mt-1 max-w-2xl text-[0.9375rem] text-muted">{t.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="governance-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Leadership and governance" title="Governed by a registered constitution and a Board of Trustees" id="governance-title">
+        <p class="mt-4 text-muted">
+          The Board of Trustees is the highest authority. The constitution allows between two and fifteen trustees, each serving a five-year term. An Executive Committee of the Chairman, the Secretary and members the Trustees select oversees administration. We intend to add independent trustees with finance, education and safeguarding experience.
+        </p>
+      </SectionHeading>
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-3">
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Board of Trustees</h3>
+          <ul class="mt-4 space-y-3">
+            {trustees.map((t) => (
+              <li class="rounded-lg border border-line bg-white p-5">
+                <p class="font-serif text-lg font-semibold text-forest-950">{t.name}</p>
+                <p class="text-sm text-muted">{t.role}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-xs text-muted">As recorded by the Corporate Affairs Commission, appointed 2 July 2026.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Executive leadership</h3>
+          <p class="mt-4 text-[0.9375rem] text-muted">{leadershipSummary}</p>
+          <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Management team</h3>
+          <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+            {managementTeam.map((m) => (
+              <li class="rounded-lg border border-line bg-white p-5">
+                <p class="text-xs font-semibold uppercase tracking-[0.1em] text-gold-800">{m.role}</p>
+                <p class="mt-1 font-serif text-lg font-semibold text-forest-950">{m.name}</p>
+                <p class="mt-2 text-sm text-muted">{m.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-xs text-muted">Titles of non-trustee team members are subject to ratification by the Board of Trustees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-50 py-16 md:py-24" aria-labelledby="capacity-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Organisational capacity" title="What we have in place, and what we are building" id="capacity-title" />
+      <div tabindex="0" role="region" aria-label="Organisational capacity table" class="mt-10 overflow-x-auto rounded-lg border border-forest-700/15 bg-white">
+        <table class="w-full min-w-[40rem] text-left text-[0.9375rem]">
+          <thead class="bg-forest-900 text-white">
+            <tr>
+              <th scope="col" class="px-5 py-3 font-semibold">Area</th>
+              <th scope="col" class="px-5 py-3 font-semibold">In place today</th>
+              <th scope="col" class="px-5 py-3 font-semibold">Requires investment</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {capacity.map(([a, b, c]) => (
+              <tr class="align-top">
+                <th scope="row" class="px-5 py-4 font-semibold text-forest-950">{a}</th>
+                <td class="px-5 py-4 text-muted">{b}</td>
+                <td class="px-5 py-4 text-muted">{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="geo-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <SectionHeading eyebrow="Geographic presence" title="Rooted in Kano, with a pathway across the North-West" id="geo-title" />
+        <ul class="mt-8 space-y-4">
+          <li class="rounded-lg border border-line bg-white p-5"><p class="text-xs font-semibold uppercase tracking-[0.1em] text-forest-700">Now</p><p class="mt-1 font-semibold text-forest-950">Tudun Murtala, Nassarawa LGA</p><p class="text-sm text-muted">The Academy operates here, in a dense urban community with many children engaged in street trading.</p></li>
+          <li class="rounded-lg border border-line bg-white p-5"><p class="text-xs font-semibold uppercase tracking-[0.1em] text-forest-700">Next</p><p class="mt-1 font-semibold text-forest-950">Rimin Kebe, Ungogo LGA</p><p class="text-sm text-muted">Our second focus community, where we plan to extend services.</p></li>
+          <li class="rounded-lg border border-line bg-white p-5"><p class="text-xs font-semibold uppercase tracking-[0.1em] text-forest-700">Later, with partners</p><p class="mt-1 font-semibold text-forest-950">Jigawa, Katsina, Kaduna and Zamfara</p><p class="text-sm text-muted">Expansion will follow evidence from the Academy and the D-IFEG pilot.</p></li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-lg">
+        <Photo slug="assembly" sizes="(min-width: 1024px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

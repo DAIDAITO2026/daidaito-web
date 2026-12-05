@@ -8,6 +8,10 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/(thank-you|404)$/.test(page),
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
 });

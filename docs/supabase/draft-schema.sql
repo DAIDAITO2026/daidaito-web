@@ -4,7 +4,7 @@
 -- attendance) are deliberately omitted here and must never receive anon policies.
 
 create type content_status as enum ('draft', 'in_review', 'published', 'archived');
-create type programme_status as enum ('operating', 'planned', 'proposed_pilot');
+create type programme_status as enum ('active', 'designed', 'emerging', 'planned');
 create type relationship_type as enum (
   'in_kind_donor', 'learning_environment_support', 'regulator',
   'programme_placement', 'prospective', 'funder', 'implementing_partner'

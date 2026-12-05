@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Photo from '@/components/ui/Photo.astro';
+import Notice from '@/components/ui/Notice.astro';
+import type photos from '@/data/photos.json';
+
+const evidence = [
+  { when: 'Sep 2026', title: 'Academy opened', text: 'First cohort of 80 pupils, with uniforms and learning materials provided by the Trustees.', basis: 'Foundation records' },
+  { when: '5 Oct 2026', title: 'Literacy resources received', text: 'Jolly Phonics packs and early readers from Universal Learning Solutions Initiative.', basis: 'Donation letter' },
+  { when: '10 Nov 2026', title: 'Laptops received', text: 'Two Lenovo ThinkPad laptops from eHealth Africa for the Community Computer School.', basis: 'Donation letter' },
+  { when: '2026', title: 'Solar school bags', text: 'Solar-powered school bags with lamps from Solardero for Academy pupils.', basis: 'Institutional Profile 2026; photographs' },
+  { when: 'Dec 2026', title: 'Classroom photo record', text: 'Professional photographs of lessons and the learning environment.', basis: 'Photographs, 4 December 2026' },
+];
+
+const indicators = [
+  ['Access', 'Unique learners enrolled, by stream', 'Register being reconciled'],
+  ['Attendance', 'Average daily attendance rate', 'Baseline being set'],
+  ['Retention', 'Learners still enrolled after 12 months', 'First measure September 2027'],
+  ['Learning', 'Learners at benchmark in reading and numeracy', 'Baseline assessment planned'],
+  ['Transition', 'Weekend learners moving to formal school or skills training', 'Not yet applicable'],
+  ['Safeguarding', 'Reports received and resolved within policy time', 'Policy being adopted'],
+];
+
+const gallery: (keyof typeof photos)[] = ['teacher-lesson', 'reading-group', 'pupils-looking', 'girls-reading', 'class-wide', 'teacher-girls', 'boys-row', 'yellow-reader'];
+---
+
+<BaseLayout title="Impact and community presence" description="Documented activity at DAIDAITO Development Foundation and the indicators we will report against as our monitoring system matures.">
+  <PageHeader
+    eyebrow="Impact and community presence"
+    title="What we can show today, and what we will report next"
+    intro="We report what has happened separately from what we hope will happen. Results appear here only after they have been checked against source records."
+    photo="pupils-looking"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="evidence-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Documented activity" title="Evidence on record" id="evidence-title" />
+      <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {evidence.map((e) => (
+          <li class="flex flex-col rounded-lg border border-line bg-white p-6">
+            <p class="text-xs font-semibold uppercase tracking-[0.1em] text-gold-800">{e.when}</p>
+            <h3 class="mt-1 text-xl text-forest-950">{e.title}</h3>
+            <p class="mt-2 flex-1 text-[0.9375rem] text-muted">{e.text}</p>
+            <p class="mt-4 border-t border-line pt-3 text-xs text-muted"><span class="font-semibold text-ink">Basis:</span> {e.basis}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-16 md:py-24" aria-labelledby="results-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Programme results" title="Indicators we will report against" id="results-title">
+        <p class="mt-4 text-muted">All data will be disaggregated by sex, age band and stream. This section will be updated from our monitoring system as each figure is verified.</p>
+      </SectionHeading>
+      <div tabindex="0" role="region" aria-label="Indicators table" class="mt-8 overflow-x-auto rounded-lg border border-line">
+        <table class="w-full min-w-[36rem] text-left text-[0.9375rem]">
+          <thead class="bg-forest-50 text-forest-900"><tr><th scope="col" class="px-5 py-3">Domain</th><th scope="col" class="px-5 py-3">Indicator</th><th scope="col" class="px-5 py-3">Current position</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            {indicators.map(([a, b, c]) => <tr><th scope="row" class="px-5 py-4 font-semibold text-forest-950">{a}</th><td class="px-5 py-4 text-muted">{b}</td><td class="px-5 py-4 text-muted">{c}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-6">
+        <Notice title="Future results">
+          Verified results reports, including the first attendance and learning baseline, will be listed here and in <a href="/resources" class="underline">Publications and resources</a>.
+        </Notice>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="gallery-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Community presence" title="Inside the Academy, December 2026" id="gallery-title">
+        <p class="mt-4 text-muted">Photographs taken at the Academy in Tudun Murtala. Children are not named.</p>
+      </SectionHeading>
+      <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {gallery.map((g) => (
+          <li class="overflow-hidden rounded-lg"><Photo slug={g} sizes="(min-width: 768px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

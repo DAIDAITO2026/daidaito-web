@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import EnquiryForm from '@/components/forms/EnquiryForm.astro';
+import { addressLines, site } from '@/lib/config/site';
+
+const mapUrl = 'https://www.openstreetmap.org/search?query=Tudun%20Murtala%2C%20Kano';
+---
+
+<BaseLayout title="Contact" description="Contact DAIDAITO Development Foundation in Tudun Murtala, Kano: email, telephone, address and enquiry forms.">
+  <PageHeader eyebrow="Contact" title="Get in touch" intro="We reply to enquiries by email. For partnership discussions and site visits, use the partnership form." />
+
+  <section class="py-16 md:py-20">
+    <div class="container-page grid gap-10 lg:grid-cols-12">
+      <aside class="space-y-8 lg:col-span-4">
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Office</h2>
+          <address class="mt-2 not-italic text-lg">{addressLines.map((l) => <span class="block">{l}</span>)}</address>
+          <a href={mapUrl} rel="noopener" target="_blank" class="link-arrow mt-3 inline-block text-sm">Find Tudun Murtala on a map<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Email</h2>
+          <a href={`mailto:${site.email}`} class="link-arrow mt-2 inline-block text-lg">{site.email}</a>
+        </div>
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Telephone</h2>
+          <a href={site.phoneHref} class="mt-2 inline-block text-lg">{site.phone}</a>
+        </div>
+        <nav aria-label="Enquiry forms" class="rounded-lg bg-forest-50 p-5">
+          <p class="text-sm font-semibold text-forest-950">Choose a form</p>
+          <ul class="mt-3 space-y-2 text-[0.9375rem]">
+            <li><a href="#general" class="link-arrow">General enquiry</a></li>
+            <li><a href="#partnership" class="link-arrow">Partnership enquiry</a></li>
+            <li><a href="#volunteer" class="link-arrow">Volunteer enquiry</a></li>
+            <li><a href="#academy" class="link-arrow">Academy information</a></li>
+          </ul>
+        </nav>
+        <p class="text-sm text-muted">To raise a safeguarding concern, see our <a href="/safeguarding" class="underline">safeguarding page</a>.</p>
+      </aside>
+      <div class="space-y-8 lg:col-span-8">
+        <EnquiryForm type="general" />
+        <EnquiryForm type="partnership" intro="Partnerships, technical assistance, in-kind support, document requests and site visits." />
+        <EnquiryForm type="volunteer" />
+        <EnquiryForm type="academy" intro="For parents, guardians and community members with questions about the Academy." />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

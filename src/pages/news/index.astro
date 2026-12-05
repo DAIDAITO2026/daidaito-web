@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { content } from '@/lib/services/content';
+import type photos from '@/data/photos.json';
+
+const posts = await content.getLatestNews(50);
+const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="News and updates" description="News and updates from DAIDAITO Development Foundation and the DAIDAITO Development Academy.">
+  <PageHeader eyebrow="News and updates" title="News from the Foundation" intro="Updates on the Academy, our programmes and the organisations that support our work." />
+  <section class="py-16 md:py-20">
+    <div class="container-page">
+      {posts.length === 0 ? (
+        <p class="text-muted">No updates have been published yet.</p>
+      ) : (
+        <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => (
+            <li class="overflow-hidden rounded-lg border border-line bg-white">
+              {p.coverPath && <Photo slug={p.coverPath as keyof typeof photos} sizes="(min-width: 1024px) 33vw, 100vw" class="aspect-[3/2] w-full object-cover" />}
+              <div class="p-6">
+                <time datetime={p.publishedAt} class="text-xs font-semibold uppercase tracking-[0.1em] text-gold-800">{fmt(p.publishedAt)}</time>
+                <h2 class="mt-2 text-xl text-forest-950"><a href={`/news/${p.slug}`} class="hover:underline decoration-gold-500 decoration-2 underline-offset-4">{p.title}</a></h2>
+                <p class="mt-2 text-[0.9375rem] text-muted">{p.excerpt}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+</BaseLayout>

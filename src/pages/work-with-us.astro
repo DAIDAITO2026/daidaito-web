@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import EnquiryForm from '@/components/forms/EnquiryForm.astro';
+
+const ways = [
+  { id: 'institutional', title: 'Institutional partnerships', text: 'Co-design and co-deliver education or community programmes with us, as a lead partner or within a consortium.', examples: ['Consortium roles on education and social protection programmes', 'Memoranda of understanding with defined deliverables'] },
+  { id: 'technical', title: 'Technical assistance', text: 'Help us build the systems a trustworthy institution needs.', examples: ['Curriculum, phonics and teacher coaching', 'Safeguarding, MEAL and data protection', 'Financial management and audit readiness'] },
+  { id: 'in-kind', title: 'In-kind support', text: 'Equipment and materials that the Academy needs now.', examples: ['Readers, exercise books and teaching aids', 'Devices and offline content', 'Furniture, solar power, water and handwashing points'] },
+  { id: 'collaboration', title: 'Programme collaboration', text: 'Pilot, evaluate or extend a specific programme.', examples: ['D-IFEG pilot financing, banking and evaluation', 'Learning assessment and research partnerships', 'Girls’ education and digital learning initiatives'] },
+  { id: 'volunteer', title: 'Volunteer engagement', text: 'Share your skills with the Academy and the Foundation.', examples: ['Teaching support and reading mentoring', 'Digital learning sessions', 'Communications, photography and design'] },
+  { id: 'resources', title: 'Resource mobilisation', text: 'Fund a defined need with clear deliverables and proportionate reporting.', examples: ['Support per learner place', 'Teacher stipends and training', 'Institutional strengthening and first audit'] },
+];
+---
+
+<BaseLayout title="Work with us" description="Ways to partner with DAIDAITO Development Foundation: institutional partnerships, technical assistance, in-kind support, programme collaboration, volunteering and resource mobilisation.">
+  <PageHeader
+    eyebrow="Work with us"
+    title="Help more children in Kano reach a classroom"
+    intro="Partnerships can start small, with a defined need, clear deliverables and proportionate reporting. We agree outcomes and indicators with every partner before work begins."
+    photo="assembly"
+  />
+
+  <section class="py-16 md:py-24" aria-labelledby="ways-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Ways to work with us" title="Six ways to get involved" id="ways-title" />
+      <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {ways.map((w) => (
+          <li id={w.id} class="scroll-mt-24 rounded-lg border border-line bg-white p-6">
+            <h3 class="text-xl text-forest-950">{w.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{w.text}</p>
+            <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
+              {w.examples.map((e) => <li class="flex gap-2"><span aria-hidden="true" class="mt-1.5 size-1.5 shrink-0 rounded-full bg-gold-500"></span>{e}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-forest-50 py-16 md:py-24">
+    <div class="container-page grid gap-8 lg:grid-cols-2">
+      <EnquiryForm type="partnership" intro="Tell us about your organisation and the kind of collaboration you have in mind." />
+      <EnquiryForm type="volunteer" intro="Volunteers working with children are subject to our safeguarding procedures, including references." />
+    </div>
+  </section>
+</BaseLayout>

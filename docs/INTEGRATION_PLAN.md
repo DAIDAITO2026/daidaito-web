@@ -19,7 +19,7 @@ Public-facing tables:
 | Table | Purpose | Key fields |
 | --- | --- | --- |
 | `organisation_settings` | Single row: name, IT number, address, contact, motto | id = 1 |
-| `programmes` | Programme portfolio | slug, title, area, status (`operating`, `planned`, `proposed_pilot`), summary, body, sort_order, is_public |
+| `programmes` | Programme portfolio | slug, title, area, status (`active`, `designed`, `emerging`, `planned`), summary, body, sort_order, is_public |
 | `institutional_relationships` | Partners and relationships | slug, name, relationship_type, description, evidence_note, website_url, logo_path, documented_on, is_public, sort_order |
 | `news_posts` | News and updates | slug, title, excerpt, body_md, cover_path, published_at, status (`draft`, `in_review`, `published`, `archived`), author_id |
 | `events` | Events | slug, title, starts_at, ends_at, location, body_md, status |
@@ -37,6 +37,10 @@ Inbound tables (insert from the Netlify Function only):
 Portal-only tables (outline for Prompt 2; no public access):
 
 `profiles` (staff, role), `students`, `guardians`, `enrolments`, `learning_streams`, `attendance`, `households`, `programme_applications`, `difeg_participants`, `audit_log`.
+
+## 2a. Field data collection
+
+The Institutional Profile plans a mobile case management system using KoboToolbox or ODK. To keep one database, Kobo or ODK should act as a capture tool only: submissions sync into the Supabase portal tables through a scheduled Edge Function or webhook, and Supabase stays the system of record. No separate reporting database should be kept.
 
 ## 3. Roles
 

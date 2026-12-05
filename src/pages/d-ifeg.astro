@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/ui/PageHeader.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import Notice from '@/components/ui/Notice.astro';
+
+const params = [
+  { value: '100', label: 'out-of-school children aged 4 to 8, one per household' },
+  { value: '100', label: 'mothers or female caregivers' },
+  { value: '₦50,000', label: 'proposed non-repayable enterprise capital per mother' },
+  { value: '18–24', label: 'months, proposed pilot period' },
+];
+
+const components = [
+  { title: 'Education access', text: 'Each selected child is admitted to the DAIDAITO Development Academy on a fully subsidised basis. Enrolment is the event that opens the rest of the package.' },
+  { title: "Mothers' economic empowerment", text: "On the same day, the child's mother or main female caregiver joins the programme, so that education and household income are tracked in one family record." },
+  { title: 'Enterprise support', text: 'Business planning, costing and pricing, record keeping and financial literacy come before capital. Capital is followed by monthly coaching visits.' },
+  { title: 'Cooperative development', text: "Mothers form a cooperative that is designed to mature into production clusters, for example tailoring uniforms or supplying school feeding inputs, with the Academy as a first customer." },
+  { title: 'Education savings', text: "The mother, not the child, saves small regular amounts in a protected, Sharia-compliant account that is released at set points in the school year to pay for uniforms and books." },
+  { title: 'Household resilience', text: "Higher, steadier income and a protected education fund are meant to reduce the pressure to withdraw a child for work. Credit is deliberately sequenced after the grant phase to avoid debt." },
+];
+
+const meal = [
+  'Baseline, midline (month 12) and endline (month 24) household and enterprise surveys',
+  'Daily attendance capture, with early-warning flags for absence',
+  'Monthly enterprise scorecards and coaching visits',
+  'Monthly reconciliation of savings records',
+  'Quarterly learning reviews that test the model’s assumptions',
+  'Independent external evaluation at midline and endline',
+];
+
+const design = [
+  ['Pilot bank partner', 'A licensed non-interest bank is the intended partner. The exact product structure requires confirmation with the bank.'],
+  ['Cooperative registration', 'Subject to registration under applicable cooperative law.'],
+  ['Results targets', 'Indicative targets are in the concept note. Final targets will be set with partners at the pilot baseline.'],
+  ['Budget', 'A line-item pilot budget and unit-cost model are prepared for donor appraisal on request.'],
+];
+---
+
+<BaseLayout title="D-IFEG" description="The DAIDAITO Integrated Family Education and Graduation Model (D-IFEG) is a designed pilot that links a child's school place with enterprise capital, training, savings and a cooperative for the child's mother.">
+  <PageHeader
+    eyebrow="Flagship innovation"
+    title="D-IFEG: the DAIDAITO Integrated Family Education and Graduation Model"
+    intro="One enrolment, two investments. A child enters school, and the child's mother enters an enterprise and savings programme."
+    photo="girls-desks"
+  >
+    <div class="mt-6"><StatusBadge status="designed" tone="dark" /></div>
+  </PageHeader>
+
+  <section class="border-b border-line bg-white py-8">
+    <div class="container-page">
+      <Notice title="Status: designed, awaiting pilot financing" tone="draft">
+        The model and concept note are complete. The pilot has not started. No enterprise capital has been disbursed, no bank accounts have been opened and no buyer arrangements are in place. The figures on this page are design parameters, not results.
+      </Notice>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="why-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <SectionHeading eyebrow="The problem" title="Free school is not the same as an affordable school" id="why-title" />
+        <div class="mt-6 space-y-4 text-lg text-muted">
+          <p>Fee-free schooling removes the direct cost of education but leaves household income unchanged. Where a mother has no reliable earnings, the income a child brings home often outweighs the value of attendance, and children drift back out of school.</p>
+          <p>D-IFEG is designed to change those household economics. It adapts established approaches, including the BRAC graduation approach and village savings methods, and ties them to a child's enrolment at the Academy.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-6">
+        <h2 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Proposed pilot parameters</h2>
+        <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line">
+          {params.map((p) => (
+            <div class="bg-white p-6">
+              <dt class="sr-only">{p.label}</dt>
+              <dd><span class="block font-serif text-3xl font-semibold text-forest-900">{p.value}</span><span class="mt-1 block text-sm text-muted">{p.label}</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-3 text-sm text-muted">Source: D-IFEG concept note, 2026. Households would be selected through a poverty scorecard, community validation and Foundation cross-checks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-50 py-16 md:py-24" aria-labelledby="model-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="How the model works" title="An integrated child-and-household approach" id="model-title" />
+      <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {components.map((c, i) => (
+          <li class="rounded-lg border border-forest-700/15 bg-white p-6">
+            <span class="font-serif text-sm font-semibold text-gold-800">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-1 text-xl text-forest-950">{c.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{c.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="meal-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeading eyebrow="Monitoring and evaluation" title="Built to be tested" id="meal-title">
+          <p class="mt-5 text-muted">Each child and mother would share a unique family record linking attendance, savings and enterprise data. The pilot is designed to show whether the combination works better than its parts.</p>
+        </SectionHeading>
+        <ul class="mt-6 space-y-3">
+          {meal.map((m) => <li class="flex gap-3 text-[0.9375rem]"><span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-forest-700"></span>{m}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Design questions to settle at inception</h2>
+        <dl class="mt-4 divide-y divide-line rounded-lg border border-line bg-white">
+          {design.map(([k, v]) => (
+            <div class="p-5"><dt class="font-semibold text-forest-950">{k}</dt><dd class="mt-1 text-[0.9375rem] text-muted">{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 py-16 text-white">
+    <div class="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl">Pilot and evaluation partners</h2>
+        <p class="mt-3 text-white/80">We are looking for partners to finance the pilot, provide the banking product and evaluate the model independently. The concept note is available on request.</p>
+      </div>
+      <a href="/contact#partnership" class="btn btn-gold whitespace-nowrap">Request the concept note</a>
+    </div>
+  </section>
+</BaseLayout>
