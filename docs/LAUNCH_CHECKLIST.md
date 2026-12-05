@@ -29,7 +29,7 @@ Nothing goes to daidaitodev.org until the Executive Director approves in writing
 
 ## 3a. Before connecting the domain
 
-- [ ] Remove the preview-only `X-Robots-Tag` line from `netlify.toml` and redeploy
+- [x] Remove the preview-only `X-Robots-Tag` line from `netlify.toml` and redeploy (5 Dec 2026)
 
 ## 4. DNS (see `DOMAIN_CONNECTION.md` and `ZOHO_DNS_CHECKLIST.md`)
 
