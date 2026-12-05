@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
+}
+const { eyebrow, title, id, tone = 'light', align = 'left' } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<div class={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+  <p class={`eyebrow ${dark ? 'text-gold-400' : 'text-forest-700'}`}>{eyebrow}</p>
+  <h2 id={id} class={`mt-3 text-3xl md:text-4xl ${dark ? 'text-white' : 'text-forest-950'}`}>{title}</h2>
+  <slot />
+</div>

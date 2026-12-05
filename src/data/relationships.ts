@@ -1,0 +1,91 @@
+import type { InstitutionalRelationship } from '@/lib/types/domain';
+
+/**
+ * Institutional relationships named in the November 2026 organisational profile,
+ * plus Solardero (evidenced by poster and photographs; confirmation pending).
+ * Relationship labels follow the profile. Do not upgrade a label without evidence.
+ * Website URLs are included only where verified (5 Dec 2026).
+ */
+export const relationships: InstitutionalRelationship[] = [
+  {
+    slug: 'universal-learning-solutions',
+    name: 'Universal Learning Solutions Initiative',
+    relationshipType: 'in_kind_donor',
+    relationshipLabel: 'In-kind literacy donor',
+    description:
+      'Donated Jolly Phonics books, readers and early literacy materials for foundational reading and writing at the Academy.',
+    evidenceNote: 'Donation letter, 5 October 2026',
+    documentedOn: '2026-10-05',
+    needsConfirmation: false,
+    sortOrder: 10,
+  },
+  {
+    slug: 'ehealth-africa',
+    name: 'eHealth Africa',
+    relationshipType: 'in_kind_donor',
+    relationshipLabel: 'In-kind technology donor',
+    description:
+      "Donated two Lenovo ThinkPad laptops for the Foundation's Community Computer School initiative.",
+    evidenceNote: 'Donation letter, 10 November 2026',
+    websiteUrl: 'https://www.ehealthafrica.org',
+    documentedOn: '2026-11-10',
+    needsConfirmation: false,
+    sortOrder: 20,
+  },
+  {
+    slug: 'solardero',
+    name: 'Solardero Foundation',
+    relationshipType: 'in_kind_donor',
+    relationshipLabel: 'In-kind donor',
+    description: 'Donated solar-powered school bags to children at the Academy.',
+    evidenceNote: 'Donation poster and photographs. Date and letter to be confirmed',
+    websiteUrl: 'https://solardero.org',
+    needsConfirmation: true,
+    sortOrder: 30,
+  },
+  {
+    slug: 'nutri-k',
+    name: 'Nutri K',
+    relationshipType: 'learning_environment_support',
+    relationshipLabel: 'Learning environment support',
+    description: 'Supported renovation of the Academy learning environment.',
+    evidenceNote: 'On-site project signage',
+    needsConfirmation: false,
+    sortOrder: 40,
+  },
+  {
+    slug: 'kano-state-government',
+    name: 'Kano State Government',
+    relationshipType: 'regulator',
+    relationshipLabel: 'Regulatory authority',
+    description:
+      'The Academy is registered with the Kano State Private and Voluntary Institutions Board.',
+    evidenceNote: 'Certificate of registration KPVIB-3625',
+    needsConfirmation: false,
+    sortOrder: 50,
+  },
+  {
+    slug: 'undp-njfp',
+    name: 'UNDP / Nigeria Jubilee Fellows Programme',
+    relationshipType: 'programme_placement',
+    relationshipLabel: 'Programme-linked placement',
+    description:
+      'Two fellows placed with the Foundation through the Nigeria Jubilee Fellows Programme, as reported by the Foundation.',
+    evidenceNote: 'Reported by the Foundation',
+    websiteUrl: 'https://www.njfp.ng',
+    needsConfirmation: false,
+    sortOrder: 60,
+  },
+  {
+    slug: 'giggle-academy',
+    name: 'Giggle Academy',
+    relationshipType: 'prospective',
+    relationshipLabel: 'Prospective learning engagement',
+    description:
+      'The Foundation has applied to become a partner and is exploring the Giggle Academy curriculum.',
+    evidenceNote: 'Application submitted, as reported by the Foundation',
+    websiteUrl: 'https://giggleacademy.com',
+    needsConfirmation: false,
+    sortOrder: 70,
+  },
+];

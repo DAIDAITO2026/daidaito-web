@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/public-sans';
+import '@/styles/global.css';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import { site } from '@/lib/config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = `${site.displayName} is a registered nonprofit in Kano State, Nigeria, expanding access to learning through the DAIDAITO Development Academy and community-rooted programmes.`,
+  ogImage = '/images/og-default.jpg',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.displayName}` : `${site.displayName} | Equity, fairness, justice`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: site.legalName,
+  alternateName: site.displayName,
+  url: site.url,
+  logo: new URL('/images/brand/logo-512.png', Astro.site).toString(),
+  email: site.email,
+  telephone: site.phone,
+  foundingDate: site.registeredOn,
+  identifier: { '@type': 'PropertyValue', propertyID: 'CAC Incorporated Trustees No.', value: site.cacItNumber },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: `${site.address.area}, ${site.address.lga}`,
+    addressRegion: site.address.state,
+    addressCountry: 'NG',
+  },
+  areaServed: site.communities.map((c) => ({ '@type': 'Place', name: `${c}, Kano State` })),
+};
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#123d29" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/brand/logo-160.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.displayName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content="en_NG" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(orgJsonLd)} />
+  </head>
+  <body class="min-h-screen bg-paper text-ink antialiased">
+    <a href="#main" class="sr-only z-50 rounded bg-gold-500 px-4 py-2 font-semibold text-forest-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      Skip to main content
+    </a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

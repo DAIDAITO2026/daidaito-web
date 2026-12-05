@@ -1,0 +1,34 @@
+---
+/**
+ * Responsive photograph from the approved set (public/images/photos).
+ * Uses pre-sized WebP so phones download the smallest suitable file.
+ */
+import photos from '@/data/photos.json';
+
+interface Props {
+  slug: keyof typeof photos;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+  alt?: string;
+}
+
+const { slug, sizes = '100vw', class: className = '', eager = false, alt } = Astro.props;
+const p = photos[slug];
+const srcset = p.sizes.map((w) => `/images/photos/${slug}-${w}.webp ${w}w`).join(', ');
+const fallbackWidth = p.sizes.includes(960) ? 960 : p.sizes[p.sizes.length - 1];
+const height = Math.round((p.h / p.w) * fallbackWidth);
+---
+
+<img
+  src={`/images/photos/${slug}-${fallbackWidth}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={fallbackWidth}
+  height={height}
+  alt={alt ?? p.alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class={className}
+/>

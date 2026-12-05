@@ -1,0 +1,32 @@
+---
+import type { EvidenceStatus } from '@/lib/types/domain';
+
+interface Props {
+  status: EvidenceStatus;
+  tone?: 'light' | 'dark';
+}
+
+const labels: Record<EvidenceStatus, string> = {
+  confirmed: 'Confirmed',
+  operating: 'Operating',
+  planned: 'Planned',
+  proposed_pilot: 'Proposed pilot',
+  prospective: 'Prospective',
+};
+
+const lightStyles: Record<EvidenceStatus, string> = {
+  confirmed: 'bg-forest-100 text-forest-900 ring-forest-700/25',
+  operating: 'bg-forest-100 text-forest-900 ring-forest-700/25',
+  planned: 'bg-white text-muted ring-line',
+  proposed_pilot: 'bg-gold-100 text-gold-800 ring-gold-500/40',
+  prospective: 'bg-white text-muted ring-line',
+};
+
+const { status, tone = 'light' } = Astro.props;
+const style = tone === 'dark' ? 'bg-white/10 text-gold-400 ring-gold-400/40' : lightStyles[status];
+---
+
+<span class={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${style}`}>
+  <span aria-hidden="true" class="size-1.5 rounded-full bg-current"></span>
+  {labels[status]}
+</span>

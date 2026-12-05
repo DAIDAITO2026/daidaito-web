@@ -1,0 +1,75 @@
+---
+import { addressLines, footerNav, primaryNav, site } from '@/lib/config/site';
+import { formAction, usesNetlifyForms } from '@/lib/services/forms';
+import { consentText } from '@/lib/services/forms/schema';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest-950 text-white/80">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <div class="flex items-center gap-3">
+        <img src="/images/brand/logo-160.png" width="160" height="160" alt="" class="size-14" loading="lazy" />
+        <p class="font-serif text-xl font-semibold text-white">DAIDAITO<br /><span class="text-base font-normal text-white/80">Development Foundation</span></p>
+      </div>
+      <p class="mt-5 text-sm tracking-[0.18em] text-gold-400 uppercase">{site.motto.join(' · ')}</p>
+      <address class="mt-5 not-italic text-[0.9375rem] leading-relaxed">
+        {addressLines.map((l) => <span class="block">{l}</span>)}
+      </address>
+      <p class="mt-4 text-[0.9375rem]">
+        <a class="hover:text-white underline-offset-4 hover:underline" href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a class="hover:text-white underline-offset-4 hover:underline" href={site.phoneHref}>{site.phone}</a>
+      </p>
+    </div>
+
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-8 md:col-span-4">
+      <ul class="space-y-2.5 text-[0.9375rem]">
+        {primaryNav.map((i) => <li><a class="hover:text-white" href={i.href}>{i.label}</a></li>)}
+      </ul>
+      <ul class="space-y-2.5 text-[0.9375rem]">
+        {footerNav.map((i) => <li><a class="hover:text-white" href={i.href}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="md:col-span-4">
+      <h2 class="font-serif text-lg text-white">Updates from DAIDAITO</h2>
+      <p class="mt-2 text-sm">Occasional news on the Academy and our programmes. You can unsubscribe at any time.</p>
+      <form
+        name="newsletter"
+        method="POST"
+        action={formAction('/thank-you')}
+        data-netlify={usesNetlifyForms ? 'true' : undefined}
+        netlify-honeypot="company_website"
+        class="mt-4 space-y-3"
+      >
+        <input type="hidden" name="form-name" value="newsletter" />
+        <p class="hidden"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+        <label for="nl-email" class="sr-only">Email address</label>
+        <div class="flex gap-2">
+          <input
+            id="nl-email"
+            name="email"
+            type="email"
+            required
+            maxlength="160"
+            autocomplete="email"
+            placeholder="Email address"
+            class="min-h-12 w-full rounded-md border border-white/25 bg-white/5 px-3 text-white placeholder:text-white/50 focus:border-gold-400"
+          />
+          <button type="submit" class="btn btn-gold shrink-0">Subscribe</button>
+        </div>
+        <label class="flex items-start gap-2 text-xs leading-snug text-white/70">
+          <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-4 accent-gold-500" />
+          <span>{consentText.replace('respond to my enquiry', 'send updates')} <a href="/privacy" class="underline">Privacy notice</a>.</span>
+        </label>
+      </form>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {site.legalName}. CAC Incorporated Trustees No. {site.cacItNumber}. Registered {site.registeredOnLabel}.</p>
+      <p>A not-for-profit, non-political organisation based in Kano State, Nigeria.</p>
+    </div>
+  </div>
+</footer>

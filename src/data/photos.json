@@ -1,0 +1,218 @@
+{
+ "hero-reading": {
+  "alt": "Pupils reading textbooks together at their desks in an Academy classroom",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "ce82c936-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "academy-building": {
+  "alt": "The DAIDAITO Academy name painted on the school building",
+  "w": 2560,
+  "h": 1706,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "2875e6dc-IMG_268426.jpg"
+ },
+ "academy-entrance": {
+  "alt": "Front of the DAIDAITO Academy building in Tudun Murtala",
+  "w": 1706,
+  "h": 2560,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "d799d745-IMG_268429.jpg"
+ },
+ "assembly": {
+  "alt": "Pupils gathered in front of the Academy building",
+  "w": 1020,
+  "h": 765,
+  "sizes": [
+   480,
+   960
+  ],
+  "src": "4543eb7f-IMG_268445.jpg"
+ },
+ "teacher-lesson": {
+  "alt": "A teacher hands out workbooks during a lesson",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "93351035-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "teacher-board": {
+  "alt": "A teacher leads a lesson in front of the chalkboard",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "22cb3eb5-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "teacher-female": {
+  "alt": "A teacher supervises pupils working at their desks",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "0d0b6315-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "educator-support": {
+  "alt": "An educator gives one-to-one help to a group of pupils",
+  "w": 2560,
+  "h": 1706,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "34fa5bfd-IMG_268436.jpg"
+ },
+ "tablet-learning": {
+  "alt": "Pupils gathered around a tablet during a digital learning activity",
+  "w": 2560,
+  "h": 1706,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "a572c30b-IMG_268439.jpg"
+ },
+ "phonics-books": {
+  "alt": "Pupils working with phonics and reading books",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "f221076b-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "girls-desks": {
+  "alt": "Pupils seated at wooden desks in a classroom",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "b22c4e48-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "reading-group": {
+  "alt": "A group of pupils reading with exercise books open",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "9b5f4339-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "yellow-reader": {
+  "alt": "A pupil reading a picture book with classmates",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "d0fb8185-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "class-wide": {
+  "alt": "A full classroom with a teacher at the front",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "70616e93-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "boys-row": {
+  "alt": "Pupils seated in rows of desks",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "fb584fed-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "class-corner": {
+  "alt": "Pupils working quietly in a classroom",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "c49853e8-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "girls-reading": {
+  "alt": "Pupils reading at their desks",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "b42e96b3-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "pupils-looking": {
+  "alt": "Pupils at their desks looking towards the teacher",
+  "w": 5760,
+  "h": 3840,
+  "sizes": [
+   480,
+   960,
+   1600
+  ],
+  "src": "5104d872-Document_from_Abdullahi_Shehu_Sani"
+ },
+ "teacher-girls": {
+  "alt": "A teacher with a class of pupils in front of a chalkboard",
+  "w": 1080,
+  "h": 720,
+  "sizes": [
+   480,
+   960
+  ],
+  "src": "14291e31-IMG_268434.jpg"
+ },
+ "solar-bag": {
+  "alt": "A solar-powered school bag donated to the Academy",
+  "w": 608,
+  "h": 1080,
+  "sizes": [
+   480
+  ],
+  "src": "d5861873-IMG_260666.jpg"
+ }
+}

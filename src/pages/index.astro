@@ -1,0 +1,322 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Photo from '@/components/ui/Photo.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import ProgrammeCard from '@/components/home/ProgrammeCard.astro';
+import RelationshipCard from '@/components/home/RelationshipCard.astro';
+import { content } from '@/lib/services/content';
+import { areasOfWork } from '@/data/programmes';
+import { addressLines, site } from '@/lib/config/site';
+
+const [programmes, relationships, priorities] = await Promise.all([
+  content.getProgrammes(),
+  content.getRelationships(),
+  content.getPriorities(),
+]);
+
+const identity = [
+  { label: 'CAC Incorporated Trustees', value: `No. ${site.cacItNumber}` },
+  { label: 'Registered', value: site.registeredOnLabel },
+  { label: 'Academy registration', value: 'Kano State Private and Voluntary Institutions Board' },
+  { label: 'Communities', value: 'Tudun Murtala and Rimin Kebe, Kano' },
+];
+
+const academyStreams = [
+  {
+    title: 'Mainstream primary',
+    when: 'Mornings',
+    text: 'Free classroom teaching for lower primary pupils, following a regular school timetable.',
+  },
+  {
+    title: 'Weekend classes',
+    when: 'Weekends',
+    text: 'Flexible lessons for children who cannot attend a conventional school day.',
+  },
+  {
+    title: 'Foundational literacy and numeracy',
+    when: 'Across all classes',
+    text: 'Phonics-based reading, early writing and number work, using donated Jolly Phonics materials.',
+  },
+];
+
+const academyNeeds = ['Learning materials', 'Safe water and sanitation', 'Classroom furniture', 'Teacher development', 'Reliable electricity'];
+
+const difegParams = [
+  { value: '100', label: 'out-of-school children aged 4 to 8' },
+  { value: '100', label: 'mothers or female caregivers' },
+  { value: '₦50,000', label: 'proposed enterprise capital per mother' },
+  { value: '18–24', label: 'months, proposed pilot period' },
+];
+
+const waysToWork = [
+  { title: 'Institutional partnerships', text: 'Co-design and co-deliver education and community programmes.' },
+  { title: 'Technical assistance', text: 'Curriculum, teacher coaching, safeguarding, MEAL and financial systems.' },
+  { title: 'In-kind support', text: 'Books, devices, furniture, solar power and water and sanitation facilities.' },
+  { title: 'Volunteer engagement', text: 'Share your skills in teaching, digital learning or communications.' },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-forest-950 text-white" aria-labelledby="hero-title">
+    <div class="absolute inset-0 -z-10">
+      <Photo slug="hero-reading" eager sizes="100vw" class="h-full w-full object-cover object-[50%_35%] opacity-55" />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-950/85 to-forest-950/20"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-forest-950/80 to-transparent"></div>
+    </div>
+    <div class="container-page grid min-h-[34rem] items-center py-20 md:min-h-[40rem] md:py-28">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-gold-400">{site.motto.join(' · ')}</p>
+        <h1 id="hero-title" class="mt-5 text-4xl leading-[1.08] sm:text-5xl md:text-6xl">
+          Opening pathways to learning. Strengthening communities.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-white/85 md:text-xl">
+          DAIDAITO Development Foundation is a registered nonprofit in Kano State, Nigeria. We run a free community school for children who are out of school or at risk of missing out, and we work with partners to support their families.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/work-with-us" class="btn btn-gold">Partner with us</a>
+          <a href="/academy" class="btn btn-ghost-light">Visit the Academy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal identity strip -->
+  <section aria-label="Legal identity" class="border-b border-line bg-white">
+    <dl class="container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 md:grid-cols-4">
+      {identity.map((i) => (
+        <div class="border-l-2 border-gold-500 pl-4">
+          <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{i.label}</dt>
+          <dd class="mt-1 font-serif text-[1.0625rem] font-semibold leading-snug text-forest-950">{i.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Who we are -->
+  <section class="py-20 md:py-28" aria-labelledby="who-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Who we are" title="Rooted in Tudun Murtala, working for equal access to learning" id="who-title" />
+        <p class="mt-6 text-lg text-muted">
+          <em class="font-serif not-italic text-forest-800">Daidaito</em> means equity in Hausa. We are a not-for-profit, non-political organisation incorporated with the Corporate Affairs Commission in July 2026.
+        </p>
+        <p class="mt-4 text-muted">
+          Our purpose is to expand access to learning and support stronger communities through accessible, community-rooted education and practical collaborations.
+        </p>
+        <a href="/about" class="link-arrow mt-6 inline-block">About the Foundation</a>
+      </div>
+      <div class="lg:col-span-7">
+        <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Registered areas of work</h3>
+        <ul class="mt-4 divide-y divide-line border-y border-line">
+          {areasOfWork.map((a, i) => (
+            <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-5 sm:grid-cols-[2.5rem_1fr_1fr]">
+              <span class="font-serif text-lg text-gold-800">{String(i + 1).padStart(2, '0')}</span>
+              <span class="font-serif text-lg font-semibold text-forest-950">{a.title}</span>
+              <span class="col-start-2 text-[0.9375rem] text-muted sm:col-start-3">{a.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academy -->
+  <section class="bg-forest-50 py-20 md:py-28" aria-labelledby="academy-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div class="order-2 lg:order-1">
+        <SectionHeading eyebrow="Our education platform" title="DAIDAITO Development Academy" id="academy-title">
+          <p class="mt-5 text-lg text-muted">
+            The Academy is how we deliver education. Lessons are free, which removes school fees as a barrier for families. Morning and weekend classes give children more than one route into learning.
+          </p>
+        </SectionHeading>
+        <ul class="mt-8 space-y-5">
+          {academyStreams.map((s) => (
+            <li class="rounded-lg border border-forest-700/15 bg-white p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-serif text-lg text-forest-950">{s.title}</h3>
+                <span class="text-xs font-semibold uppercase tracking-[0.1em] text-forest-700">{s.when}</span>
+              </div>
+              <p class="mt-1.5 text-[0.9375rem] text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8">
+          <p class="text-sm font-semibold text-forest-950">What the Academy needs next</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {academyNeeds.map((n) => <li class="rounded-full bg-white px-3 py-1 text-sm text-forest-900 ring-1 ring-forest-700/20">{n}</li>)}
+          </ul>
+        </div>
+        <a href="/academy" class="link-arrow mt-8 inline-block">How the Academy works</a>
+      </div>
+      <div class="order-1 grid grid-cols-6 gap-3 lg:order-2">
+        <div class="col-span-6 overflow-hidden rounded-lg">
+          <Photo slug="teacher-lesson" sizes="(min-width: 1024px) 40vw, 100vw" class="aspect-[3/2] w-full object-cover" />
+        </div>
+        <div class="col-span-3 overflow-hidden rounded-lg">
+          <Photo slug="academy-entrance" sizes="(min-width: 1024px) 20vw, 50vw" class="aspect-square w-full object-cover" />
+        </div>
+        <div class="col-span-3 overflow-hidden rounded-lg">
+          <Photo slug="phonics-books" sizes="(min-width: 1024px) 20vw, 50vw" class="aspect-square w-full object-cover object-[40%_60%]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programmes -->
+  <section class="py-20 md:py-28" aria-labelledby="programmes-title">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading eyebrow="Programmes" title="What we run now, and what we are preparing" id="programmes-title">
+          <p class="mt-4 text-muted">Each programme carries a status, so partners can see which activities are running and which are still being designed.</p>
+        </SectionHeading>
+        <a href="/programmes" class="link-arrow shrink-0">All programmes</a>
+      </div>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {programmes.slice(0, 6).map((p) => <li><ProgrammeCard programme={p} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- D-IFEG -->
+  <section class="relative overflow-hidden bg-forest-900 py-20 text-white md:py-28" aria-labelledby="difeg-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6">
+        <div class="flex items-center gap-3">
+          <p class="eyebrow text-gold-400">D-IFEG</p>
+          <StatusBadge status="proposed_pilot" tone="dark" />
+        </div>
+        <h2 id="difeg-title" class="mt-4 text-3xl md:text-4xl">A school place for the child, a livelihood for the mother</h2>
+        <p class="mt-6 text-lg text-white/80">
+          The DAIDAITO Integrated Family Education and Graduation Model links each enrolled child with support for the child's mother: starter capital for a small enterprise, business and financial literacy training, membership of a cooperative and an education savings account. The aim is a household that can keep its child in school.
+        </p>
+        <a href="/d-ifeg" class="btn btn-gold mt-8">Read about the model</a>
+      </div>
+      <div class="lg:col-span-6">
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-white/15">
+          {difegParams.map((d) => (
+            <div class="bg-forest-900 p-6">
+              <dt class="sr-only">{d.label}</dt>
+              <dd>
+                <span class="block font-serif text-3xl font-semibold text-gold-400 md:text-4xl">{d.value}</span>
+                <span class="mt-2 block text-sm text-white/75">{d.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-5 text-sm text-white/65">
+          These are design parameters from our 2026 concept note. The pilot has not yet started and no capital has been disbursed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Relationships -->
+  <section class="py-20 md:py-28" aria-labelledby="partners-title">
+    <div class="container-page">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading eyebrow="Support and relationships" title="Organisations that have supported our work" id="partners-title">
+          <p class="mt-4 text-muted">
+            Each organisation is listed with the relationship our records support. Registration with a government body is not an endorsement, and a fellowship placement or a submitted application is not a formal partnership.
+          </p>
+        </SectionHeading>
+        <a href="/partners" class="link-arrow shrink-0">Partners and relationships</a>
+      </div>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {relationships.map((r) => <li><RelationshipCard item={r} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Priorities -->
+  <section class="border-y border-line bg-white py-20 md:py-28" aria-labelledby="priorities-title">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <SectionHeading eyebrow="Development priorities" title="Where support makes the most difference" id="priorities-title">
+          <p class="mt-5 text-muted">A partnership can start with one defined school need, clear deliverables and proportionate reporting.</p>
+        </SectionHeading>
+      </div>
+      <ol class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-8">
+        {priorities.map((p, i) => (
+          <li class="border-t-2 border-forest-800 pt-5">
+            <span class="font-serif text-sm font-semibold text-gold-800">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-1 text-xl text-forest-950">{p.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-muted">{p.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Community presence -->
+  <section class="py-20 md:py-28" aria-labelledby="presence-title">
+    <div class="container-page">
+      <SectionHeading eyebrow="Community presence" title="Inside the Academy" id="presence-title">
+        <p class="mt-4 text-muted">Photographs from a classroom visit in December 2026. We will publish attendance, learning and programme results on this site once they have been verified.</p>
+      </SectionHeading>
+      <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="col-span-2 overflow-hidden rounded-lg md:row-span-2">
+          <Photo slug="girls-desks" sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[4/3] w-full object-cover md:aspect-auto md:h-full" />
+        </div>
+        <div class="overflow-hidden rounded-lg"><Photo slug="tablet-learning" sizes="(min-width: 768px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover" /></div>
+        <div class="overflow-hidden rounded-lg"><Photo slug="teacher-female" sizes="(min-width: 768px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover" /></div>
+        <div class="overflow-hidden rounded-lg"><Photo slug="educator-support" sizes="(min-width: 768px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover" /></div>
+        <div class="overflow-hidden rounded-lg"><Photo slug="boys-row" sizes="(min-width: 768px) 25vw, 50vw" class="aspect-[4/3] w-full object-cover" /></div>
+      </div>
+      <div class="mt-8 flex flex-col gap-4 rounded-lg border border-dashed border-forest-700/30 bg-forest-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-[0.9375rem] text-forest-900"><span class="font-semibold">Results reporting.</span> Verified figures on enrolment, attendance and learning will appear here as our monitoring system matures.</p>
+        <a href="/impact" class="link-arrow shrink-0">Impact and presence</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work with us -->
+  <section class="relative isolate overflow-hidden bg-forest-950 py-20 text-white md:py-28" aria-labelledby="work-title">
+    <div class="absolute inset-0 -z-10">
+      <Photo slug="assembly" sizes="100vw" class="h-full w-full object-cover opacity-30" alt="" />
+      <div class="absolute inset-0 bg-forest-950/70"></div>
+    </div>
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow="Work with us" title="Help more children in Kano reach a classroom" id="work-title" tone="dark">
+          <p class="mt-5 text-lg text-white/80">We welcome partners who can strengthen a community school with expertise, materials or responsibly scoped funding.</p>
+        </SectionHeading>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/contact#partnership" class="btn btn-gold whitespace-nowrap">Partnership enquiry</a>
+          <a href="/work-with-us" class="btn btn-ghost-light whitespace-nowrap">Ways to work with us</a>
+        </div>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+        {waysToWork.map((w) => (
+          <li class="rounded-lg border border-white/15 bg-white/5 p-6">
+            <h3 class="text-lg text-white">{w.title}</h3>
+            <p class="mt-2 text-[0.9375rem] text-white/75">{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-16 md:py-20" aria-labelledby="contact-title">
+    <div class="container-page grid gap-10 md:grid-cols-3">
+      <div>
+        <h2 id="contact-title" class="text-2xl text-forest-950">Contact us</h2>
+        <p class="mt-3 text-muted">We reply to partnership and general enquiries by email.</p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Office</h3>
+        <address class="mt-2 not-italic">{addressLines.map((l) => <span class="block">{l}</span>)}</address>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-[0.1em] text-forest-700">Email and phone</h3>
+        <p class="mt-2">
+          <a href={`mailto:${site.email}`} class="link-arrow">{site.email}</a><br />
+          <a href={site.phoneHref} class="mt-1 inline-block">{site.phone}</a>
+        </p>
+        <a href="/contact" class="btn btn-forest mt-5">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
