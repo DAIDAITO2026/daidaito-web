@@ -9,6 +9,7 @@ import type { InstitutionalRelationship } from '@/lib/types/domain';
 export const relationships: InstitutionalRelationship[] = [
   {
     slug: 'universal-learning-solutions',
+    logoPath: '/images/partners/universal-learning-solutions.webp',
     name: 'Universal Learning Solutions Initiative',
     relationshipType: 'in_kind_donor',
     relationshipLabel: 'In-kind literacy donor',
@@ -21,6 +22,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'ehealth-africa',
+    logoPath: '/images/partners/ehealth-africa.webp',
     name: 'eHealth Africa',
     relationshipType: 'in_kind_donor',
     relationshipLabel: 'In-kind technology donor',
@@ -34,6 +36,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'solardero',
+    logoPath: '/images/partners/solardero.webp',
     name: 'Solardero Foundation',
     relationshipType: 'in_kind_donor',
     relationshipLabel: 'In-kind donor',
@@ -45,6 +48,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'nutri-k',
+    logoPath: '/images/partners/nutri-k.webp',
     name: 'Nutri K',
     relationshipType: 'learning_environment_support',
     relationshipLabel: 'Learning environment support',
@@ -55,6 +59,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'kano-state-government',
+    logoPath: '/images/partners/kano-state-government.webp',
     name: 'Kano State Government',
     relationshipType: 'regulator',
     relationshipLabel: 'Regulatory authority',
@@ -66,6 +71,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'undp-njfp',
+    logoPath: '/images/partners/undp.webp',
     name: 'UNDP / Nigeria Jubilee Fellows Programme',
     relationshipType: 'programme_placement',
     relationshipLabel: 'Programme-linked placement',
@@ -78,6 +84,7 @@ export const relationships: InstitutionalRelationship[] = [
   },
   {
     slug: 'giggle-academy',
+    logoPath: '/images/partners/giggle-academy.webp',
     name: 'Giggle Academy',
     relationshipType: 'prospective',
     relationshipLabel: 'Prospective learning engagement',

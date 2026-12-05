@@ -34,20 +34,79 @@ export const timeline = [
   { when: 'Nov–Dec 2026', title: 'Growing support', text: 'eHealth Africa donates two laptops for digital learning (10 November). Solardero provides solar-powered school bags for pupils.' },
 ];
 
-export const trustees = [
-  { name: 'Abdullahi Shehu Sani', role: 'Chairman, Board of Trustees; Founder and Executive Director' },
-  { name: 'Suleiman Sabiu Sani', role: 'Trustee and Secretary' },
-  { name: 'Fatima Umar Muhammad', role: 'Trustee' },
+export interface Person {
+  name: string;
+  role: string;
+  bio: string;
+  photo?: string; // path under /images/team/
+}
+
+/** Trustees as recorded by the Corporate Affairs Commission (appointed 2 July 2026). */
+export const trustees: Person[] = [
+  {
+    name: 'Abdullahi Shehu Sani',
+    role: 'Chairman, Board of Trustees',
+    bio: 'Founder of the Foundation. Chairs the Board and the Executive Committee.',
+    photo: '/images/team/abdullahi-shehu-sani.webp',
+  },
+  {
+    name: 'Suleiman Sabiu Sani',
+    role: 'Trustee and Secretary',
+    bio: 'Secretary to the Board, responsible for statutory records and the common seal. Also serves as Head of Academics.',
+    photo: '/images/team/suleiman-sabiu-sani.webp',
+  },
+  {
+    name: 'Fatima Umar Muhammad',
+    role: 'Trustee',
+    bio: "Registered trustee in the Foundation's CAC incorporation records.",
+  },
 ];
 
-/** Titles of non-trustee team members are subject to ratification by the Board. */
-export const managementTeam = [
-  { name: 'Suleiman Sabiu Sani', role: 'Head of Academics', text: 'Leads academic coordination, teacher guidance and education quality. Biochemistry graduate with an NCE in Chemistry/Biology and classroom science teaching experience.' },
-  { name: 'Hauwa Salmanu Muhammad', role: 'Programme Delivery and Community Health Lead', text: 'Public health and epidemiology practitioner with field experience in immunisation, surveillance and digital data collection.' },
-  { name: 'Salim Suleiman Sani', role: 'Grants and Partnerships Coordinator', text: 'Economics graduate experienced in grant documentation, stakeholder coordination and partnership outreach.' },
-  { name: 'Fatima Muftau', role: 'Monitoring, Evaluation and Learning Officer', text: 'MEL professional experienced in results frameworks, indicator tracking, data quality and reporting.' },
-  { name: 'Muhammad Usman Atiku, Esq.', role: 'Legal Adviser', text: 'Legal practitioner called to the Nigerian Bar in 2025. Provides legal guidance and regulatory compliance support.' },
-  { name: 'Sulaiman Muhammad', role: 'Communications and Media', text: 'Journalist and researcher. Leads writing, documentation and public outreach.' },
+export const executiveDirector: Person = {
+  name: 'Abdullahi Shehu Sani',
+  role: 'Founder and Executive Director',
+  bio: 'Leads strategy, education programme development, community engagement, resource mobilisation and institutional relationships. He has more than eight years of experience in programme coordination, independent verification and monitoring and evaluation on World Bank-financed programmes in Northern Nigeria. He coordinates the EmpowerED girls\' education project in Kano through Diadem Consults Initiative and WRAPA, with Ford Foundation support, and was formerly Technical Assistant to the Director-General of the Kano State Investment Promotion Agency.',
+  photo: '/images/team/abdullahi-shehu-sani.webp',
+};
+
+/** Titles of non-trustee team members are subject to ratification by the Board. Bios from the Institutional Profile 2026. */
+export const managementTeam: Person[] = [
+  {
+    name: 'Suleiman Sabiu Sani',
+    role: 'Head of Academics',
+    bio: 'Biochemistry graduate with an NCE in Chemistry/Biology and classroom experience teaching science. Leads academic coordination, teacher guidance and education quality, and brings field verification experience in data collection.',
+    photo: '/images/team/suleiman-sabiu-sani.webp',
+  },
+  {
+    name: 'Hauwa Salmanu Muhammad',
+    role: 'Programme Delivery and Community Health Lead',
+    bio: 'Public health and epidemiology practitioner with more than five years of field experience in immunisation, surveillance and digital data collection. Leads community mobilisation, programme delivery, health awareness and referrals.',
+    photo: '/images/team/hauwa-salmanu-muhammad.webp',
+  },
+  {
+    name: 'Salim Suleiman Sani',
+    role: 'Grants and Partnerships Coordinator',
+    bio: 'Economics graduate and programme practitioner experienced in grant documentation, stakeholder coordination and partnership outreach. Supports funding applications, prospect tracking and donor engagement.',
+    photo: '/images/team/salim-suleiman-sani.webp',
+  },
+  {
+    name: 'Fatima Muftau',
+    role: 'Monitoring, Evaluation and Learning Officer',
+    bio: 'MEL professional experienced in results frameworks, indicator tracking, data quality and programme reporting, with practical skills in KoboToolbox, Excel and Power BI.',
+    photo: '/images/team/fatima-muftau.webp',
+  },
+  {
+    name: 'Muhammad Usman Atiku, Esq.',
+    role: 'Legal Adviser',
+    bio: 'Legal practitioner (LL.B, Bayero University Kano; B.L, Nigerian Law School), called to the Nigerian Bar in September 2025. Provides legal guidance, regulatory compliance support and documentation advice.',
+    photo: '/images/team/muhammad-usman-atiku.webp',
+  },
+  {
+    name: 'Sulaiman Muhammad',
+    role: 'Communications and Media',
+    bio: 'Journalist and researcher, and Best Graduating Student in Information and Media Studies at Bayero University Kano. Leads writing, digital storytelling, media documentation and public outreach.',
+    photo: '/images/team/sulaiman-muhammad.webp',
+  },
 ];
 
 export const leadershipSummary =
