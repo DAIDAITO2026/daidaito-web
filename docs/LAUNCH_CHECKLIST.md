@@ -27,6 +27,10 @@ Nothing goes to daidaitodev.org until the Executive Director approves in writing
 - [ ] Lighthouse (mobile): Performance 90+, Accessibility 95+, Best Practices 95+, SEO 95+
 - [ ] Test on one Android phone over mobile data
 
+## 3a. Before connecting the domain
+
+- [ ] Remove the preview-only `X-Robots-Tag` line from `netlify.toml` and redeploy
+
 ## 4. DNS (see `DOMAIN_CONNECTION.md` and `ZOHO_DNS_CHECKLIST.md`)
 
 - [ ] Zoho records recorded and screenshotted (checklist section 1)
