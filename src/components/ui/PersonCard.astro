@@ -11,8 +11,8 @@ const parts = person.name.replace(/,.*$/, '').split(' ').filter(Boolean);
 const initials = (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
 ---
 
-<article class="flex h-full overflow-hidden rounded-lg border border-line bg-white sm:flex-col">
-  <div class:list={['w-28 shrink-0 bg-forest-50 sm:w-auto sm:aspect-[4/5]', { 'md:aspect-[3/4]': size === 'lg' }]}>
+<article class="flex h-full items-start overflow-hidden rounded-lg border border-line bg-white sm:flex-col sm:items-stretch">
+  <div class:list={['ml-4 mt-4 aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-md bg-forest-50 sm:m-0 sm:w-auto sm:rounded-none', { 'md:aspect-[3/4]': size === 'lg' }]}>
     {person.photo ? (
       <img src={person.photo} alt={`Portrait of ${person.name}`} width="400" height="500" loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
     ) : (
