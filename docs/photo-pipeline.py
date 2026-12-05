@@ -30,7 +30,7 @@ for slug,src,alt in P:
     for tw in (480,960,1600):
         if tw>w and tw!=480: continue
         t=im.resize((tw,round(h*tw/w)),Image.LANCZOS) if tw<w else im
-        fn=f"{slug}-{t.size[0]}.webp"; t.save(os.path.join(O,fn),quality=72,method=6); sizes.append(t.size[0])
+        fn=f"{slug}-{t.size[0]}.webp"; t.save(os.path.join(O,fn),quality=64,method=6); sizes.append(t.size[0])
     man[slug]={"alt":alt,"w":w,"h":h,"sizes":sizes,"src":src}
 json.dump(man,open('/home/claude/daidaito-web/src/data/photos.json','w'),indent=1)
 print(sum(os.path.getsize(os.path.join(O,f)) for f in os.listdir(O))//1024,'KB total')
